@@ -1,16 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Portfolio from '../components/Portfolio.astro';
-
-const products = [
-  {
-    name: 'Koikoi AU',
-    href: 'https://koikoi.com.au',
-    domain: 'koikoi.com.au',
-    desc: 'Curated dating events in Melbourne, Sydney, Brisbane, and Auckland. The same in-person, in-the-room model, brought to a new audience.',
-    state: 'live',
-  },
-];
 ---
 <Base
   lang="en"
@@ -31,15 +20,7 @@ const products = [
 
   <section class="section">
     <div class="section-head">
-      <span class="section-eyebrow">/ 01 — Portfolio</span>
-      <h2 class="section-title">Premori's services in Australia</h2>
-    </div>
-    <Portfolio items={products} />
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <span class="section-eyebrow">/ 02 — Team</span>
+      <span class="section-eyebrow">/ 01 — Team</span>
       <h2 class="section-title">The people behind Premori</h2>
     </div>
 
