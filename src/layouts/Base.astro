@@ -8,6 +8,8 @@ interface Props {
 }
 
 const { lang, title, description } = Astro.props;
+const localePath = `/${lang}/`;
+const canonical = new URL(localePath, Astro.site).href;
 
 const localeLabels = {
   ko: '한국어',
@@ -28,14 +30,15 @@ const localeLabels = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Premori" />
     <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : lang === 'ja' ? 'ja_JP' : 'en_US'} />
 
-    <link rel="alternate" hreflang="ko" href="https://www.premori.net/ko" />
-    <link rel="alternate" hreflang="ja" href="https://www.premori.net/ja" />
-    <link rel="alternate" hreflang="en" href="https://www.premori.net/en" />
-    <link rel="alternate" hreflang="x-default" href="https://www.premori.net/ko" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ko" href="https://www.premori.net/ko/" />
+    <link rel="alternate" hreflang="ja" href="https://www.premori.net/ja/" />
+    <link rel="alternate" hreflang="en" href="https://www.premori.net/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.premori.net/ko/" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,13 +50,13 @@ const localeLabels = {
   <body>
     <div class="shell">
       <header class="topbar">
-        <a href={`/${lang}`} class="wordmark" aria-label="Premori — home">Premori</a>
+        <a href={localePath} class="wordmark" aria-label="Premori — home">Premori</a>
         <nav class="locale-switch" aria-label="Language">
-          <a href="/ko" aria-current={lang === 'ko' ? 'page' : undefined}>{localeLabels.ko}</a>
+          <a href="/ko/" aria-current={lang === 'ko' ? 'page' : undefined}>{localeLabels.ko}</a>
           <span aria-hidden="true">·</span>
-          <a href="/ja" aria-current={lang === 'ja' ? 'page' : undefined}>{localeLabels.ja}</a>
+          <a href="/ja/" aria-current={lang === 'ja' ? 'page' : undefined}>{localeLabels.ja}</a>
           <span aria-hidden="true">·</span>
-          <a href="/en" aria-current={lang === 'en' ? 'page' : undefined}>{localeLabels.en}</a>
+          <a href="/en/" aria-current={lang === 'en' ? 'page' : undefined}>{localeLabels.en}</a>
         </nav>
       </header>
 

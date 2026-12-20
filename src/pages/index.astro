@@ -19,11 +19,10 @@ const url = new URL(target, Astro.site).href;
     <meta property="og:url" content={url} />
     <meta property="og:site_name" content="Premori" />
     <meta property="og:locale" content="ko_KR" />
-    <meta name="robots" content="noindex" />
     <link rel="canonical" href={url} />
     <meta http-equiv="refresh" content={`0;url=${target}`} />
   </head>
   <body>
-    <a href={target}>Premori</a>
+    <p>계속하려면 <a href={target}>Premori</a> 링크를 눌러 주세요.</p>
   </body>
 </html>
