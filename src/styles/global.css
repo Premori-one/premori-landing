@@ -74,11 +74,19 @@ h1, h2, h3, h4 {
   font-weight: 400;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+
+p { margin: 0; }
+
+h1, h2, h3, h4, p {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
-p { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
+:lang(ja):is(h1, h2, h3, h4, p) {
+  word-break: normal;
+  line-break: strict;
+}
 
 a {
   color: inherit;
