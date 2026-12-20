@@ -1,0 +1,29 @@
+---
+// The bare domain forwards to the Korean page. Chat apps that don't follow the
+// forward build their link preview from this page, so it carries the same text.
+import { title, description } from '../data/ko-meta';
+
+const target = '/ko/';
+const url = new URL(target, Astro.site).href;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="Premori" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={url} />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+  </head>
+  <body>
+    <a href={target}>Premori</a>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Portfolio from '../components/Portfolio.astro';
+import { title, description } from '../data/ko-meta';
 
 const products = [
   {
@@ -14,7 +15,7 @@ const products = [
     name: 'Alpha Evolution',
     href: 'https://alphaevolution.club',
     domain: 'alphaevolution.club',
-    desc: '일본 여성에게 자연스럽게 매력적으로 보이는 \'분위기 이케맨\'을 만드는, 1:1 남성 스타일링 컨설팅.',
+    desc: '일본 여성에게 자연스럽게 매력적으로 보이는 \'분위기 이케맨\'을 만드는 남성 스타일링 컨설팅.',
     state: 'live',
   },
   {
@@ -38,8 +39,8 @@ const products = [
 ---
 <Base
   lang="ko"
-  title="Premori — 사람과 사람을, 조금 더 가깝게"
-  description="Premori는 한국과 일본에 걸쳐, 사람과 사람을 이어주는 서비스를 만듭니다. Koikoi, Enmusubi, 그리고 다음에 올 것들."
+  title={title}
+  description={description}
 >
   <section class="hero">
     <p class="kicker reveal reveal-1">Korea · Japan · 2025—</p>
@@ -74,7 +75,7 @@ const products = [
         </header>
         <div class="team-bio">
           <p>
-            서울 출신으로, 서울대학교를 졸업했습니다. 한국 금융 업계에서 일한 5년 동안과 그 이후에도 사려 깊고 안정된 삶을 사는 진지한 남성들의 네트워크를 만들었고, 그것이 Premori의 시작이 되었습니다.
+            서울 출신으로, 서울대학교를 졸업했습니다. 한국 금융 업계에서 일한 5년 동안, 그리고 그 이후에도 사려 깊고 안정된 삶을 사는 진지한 남성들의 네트워크를 만들었고, 그것이 Premori의 시작이 되었습니다.
           </p>
           <p>
             한국과 일본에는 좋은 사람을 진지하게 찾는 사람들이 많고, Premori는 그 사람들을 이어주는 일을 합니다.
