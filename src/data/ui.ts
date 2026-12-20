@@ -43,7 +43,7 @@ export const ui = {
     coming: 'Coming soon',
     visit: 'Visit site',
     emailLabel: 'Contact',
-    contactLine: 'For partnerships, press or anything else, send us an email.',
+    contactLine: 'For partnerships, press, or anything else, send us an email.',
   },
 } as const;
 

@@ -20,7 +20,13 @@ const t = ui[lang];
             {entity.rows.map((row) => (
               <div class="fact">
                 <dt>{row.label}</dt>
-                <dd lang={row.lang}>{[row.value].flat().map((part, i) => <>{i > 0 && ' '}<span>{part}</span></>)}</dd>
+                {row.englishName ? (
+                  <dd>{row.englishName} <span lang={row.lang}>({row.value})</span></dd>
+                ) : Array.isArray(row.value) ? (
+                  <dd lang={row.lang} class="address">{row.value.map((part, i) => <>{i > 0 && ' '}<span>{part}</span></>)}</dd>
+                ) : (
+                  <dd lang={row.lang}>{row.value}</dd>
+                )}
               </div>
             ))}
           </dl>

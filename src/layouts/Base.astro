@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icons from '../components/Icons.astro';
 import Logo from '../components/Logo.astro';
 import ShareImage from '../components/ShareImage.astro';
 import { localeLabels, sectionIds, ui, type Lang } from '../data/ui';
@@ -25,6 +26,7 @@ const fontFile = lang === 'ja' ? 'pretendardvariable-jp-dynamic-subset' : 'prete
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -43,9 +45,7 @@ const fontFile = lang === 'ja' ? 'pretendardvariable-jp-dynamic-subset' : 'prete
     <link rel="alternate" hreflang="en" href="https://www.premori.net/en/" />
     <link rel="alternate" hreflang="x-default" href="https://www.premori.net/ko/" />
 
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Icons />
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
@@ -57,20 +57,20 @@ const fontFile = lang === 'ja' ? 'pretendardvariable-jp-dynamic-subset' : 'prete
     <header class="site-header">
       <div class="shell site-header-row">
         <a href={localePath} class="wordmark" aria-label="Premori — home"><Logo />Premori</a>
-        <nav class="site-nav" id="site-nav" aria-label={t.menu}>
-          {sectionIds.map((id) => <a href={`#${id}`}>{t.nav[id]}</a>)}
-        </nav>
         <nav class="locale-switch" aria-label={t.language}>
           {locales.map((code) => (
-            <a href={`/${code}/`} hreflang={code} aria-current={lang === code ? 'page' : undefined}>
-              <span class="locale-full" lang={code}>{localeLabels[code].full}</span>
-              <span class="locale-short">{localeLabels[code].short}</span>
+            <a href={`/${code}/`} hreflang={code} lang={code} aria-label={localeLabels[code].full} aria-current={lang === code ? 'page' : undefined}>
+              <span class="locale-full">{localeLabels[code].full}</span>
+              <span class="locale-short" aria-hidden="true">{localeLabels[code].short}</span>
             </a>
           ))}
         </nav>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t.menu}>
           <span></span><span></span>
         </button>
+        <nav class="site-nav" id="site-nav" aria-label={t.menu}>
+          {sectionIds.map((id) => <a href={`#${id}`}>{t.nav[id]}</a>)}
+        </nav>
       </div>
     </header>
 
@@ -99,20 +99,49 @@ const fontFile = lang === 'ja' ? 'pretendardvariable-jp-dynamic-subset' : 'prete
         const header = document.querySelector('.site-header');
         const button = header.querySelector('.menu-button');
         const nav = header.querySelector('.site-nav');
+        const desktop = window.matchMedia('(min-width: 900px)');
         const isOpen = () => button.getAttribute('aria-expanded') === 'true';
         const setOpen = (open) => {
           button.setAttribute('aria-expanded', String(open));
           nav.classList.toggle('is-open', open);
         };
         button.addEventListener('click', () => setOpen(!isOpen()));
-        nav.addEventListener('click', (event) => {
-          if (event.target.closest('a')) setOpen(false);
+        document.addEventListener('click', (event) => {
+          if (!isOpen() || button.contains(event.target)) return;
+          if (!nav.contains(event.target) || event.target.closest('a')) setOpen(false);
         });
+        desktop.addEventListener('change', () => setOpen(false));
         document.addEventListener('keydown', (event) => {
-          if (event.key !== 'Escape' || !isOpen()) return;
+          if (event.key !== 'Escape' || desktop.matches || !isOpen()) return;
           setOpen(false);
           button.focus();
         });
+
+        const sections = [...nav.querySelectorAll('a')].map((link) =>
+          document.getElementById(link.hash.slice(1))
+        ).reverse();
+        const localeLinks = [...document.querySelectorAll('a[hreflang]')].map((link) =>
+          [link, link.getAttribute('href')]
+        );
+        let currentSection;
+        const updateLocaleLinks = () => {
+          const headerBottom = header.getBoundingClientRect().bottom + 1;
+          const atBottom = window.scrollY > 0 &&
+            window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+          const section = atBottom ? sections[0] : sections.find((section) =>
+            section.getBoundingClientRect().top <= headerBottom
+          );
+          const hash = section ? `#${section.id}` : '';
+          if (hash === currentSection) return;
+          currentSection = hash;
+          for (const [link, path] of localeLinks) {
+            link.setAttribute('href', path + hash);
+          }
+        };
+        window.addEventListener('scroll', updateLocaleLinks, { passive: true });
+        window.addEventListener('resize', updateLocaleLinks);
+        window.addEventListener('pageshow', updateLocaleLinks);
+        updateLocaleLinks();
       })();
     </script>
   </body>
