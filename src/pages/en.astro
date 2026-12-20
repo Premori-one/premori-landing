@@ -1,26 +1,76 @@
 ---
 import Base from '../layouts/Base.astro';
+import Portfolio from '../components/Portfolio.astro';
+
+const products = [
+  {
+    name: 'Koikoi',
+    href: 'https://koikoi.one',
+    domain: 'koikoi.one',
+    desc: 'Rotation dating events for Korean men and Japanese women, held every week in Tokyo, Osaka, Fukuoka, or Nagoya.',
+    state: 'live',
+  },
+  {
+    name: 'Enmusubi',
+    href: 'https://enmusubi.app',
+    domain: 'enmusubi.app',
+    desc: 'A matching service where women in Japan apply to meet featured Korean men, one profile at a time.',
+    state: 'live',
+  },
+  {
+    name: 'Alpha Evolution',
+    href: 'https://alphaevolution.club',
+    domain: 'alphaevolution.club',
+    desc: 'One-to-one styling consulting for men: hair, fashion, and profile photos.',
+    state: 'live',
+  },
+  {
+    name: 'Koikoi Class',
+    href: 'https://class.koikoi.one/',
+    domain: 'class.koikoi.one',
+    desc: 'One-to-one Japanese conversation lessons with teachers who graduated from universities in Japan.',
+    state: 'live',
+  },
+  {
+    name: 'Careerlink',
+    desc: 'A recruiting service that connects Korean talent who want to work in Japan with Japanese companies.',
+    state: 'coming',
+  },
+  {
+    name: 'Sodat',
+    desc: "A stock-market information service: each business day's 52-week highs across Japan, the US, and Korea, with market news.",
+    state: 'coming',
+  },
+];
 ---
 <Base
   lang="en"
   title="Premori — We build products that help people meet"
-  description="Premori works across Korea, Japan, and Australia. We build products that help people meet — events, language, and what comes next."
+  description="Premori works across Korea and Japan. We build products that help people meet — events, language, and what comes next."
 >
   <section class="hero">
-    <p class="kicker reveal reveal-1">Korea · Japan · Australia · 2025—</p>
+    <p class="kicker reveal reveal-1">Korea · Japan · 2025—</p>
     <h1 class="hero-title reveal reveal-2">
       We build products<br />
       that help people<br />
       <em>meet</em>
     </h1>
     <p class="hero-lede reveal reveal-3">
-      Premori works across Korea, Japan, and Australia on products that help one person meet another — across rooms, across languages, across countries.
+      Premori works across Korea and Japan on products that help one person meet another — across rooms, across languages, across countries.
     </p>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <span class="section-eyebrow">/ 01 — Team</span>
+      <span class="section-eyebrow">/ 01 — Portfolio</span>
+      <h2 class="section-title">Services Premori runs</h2>
+    </div>
+    <Portfolio items={products} />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-eyebrow">/ 02 — Team</span>
       <h2 class="section-title">The people behind Premori</h2>
     </div>
 
@@ -35,7 +85,7 @@ import Base from '../layouts/Base.astro';
             From Seoul, and a graduate of Seoul National University. After five years in Korea's finance industry, he built a wide network of intelligent, sincere men — thoughtful in character and stable in their lives — and turned that network into the foundation of what became Premori.
           </p>
           <p>
-            He believes Korea, Japan, and Australia are all full of people genuinely looking for serious connections, and Premori exists to help them find each other.
+            He believes Korea and Japan are both full of people genuinely looking for serious connections, and Premori exists to help them find each other.
           </p>
         </div>
       </article>
@@ -51,21 +101,6 @@ import Base from '../layouts/Base.astro';
           </p>
           <p>
             Outside of work, Ken is curious about cultures and the people who move between them — the perspective that shapes how Premori is built.
-          </p>
-        </div>
-      </article>
-
-      <article class="team-member">
-        <header>
-          <p class="team-name">Andrew</p>
-          <span class="team-role">Director</span>
-        </header>
-        <div class="team-bio">
-          <p>
-            Holds a Bachelor of Commerce (Accounting) from Monash University in Melbourne, and has spent years as an entrepreneur and corporate management professional. He brings that analytical finance background and hands-on business leadership to Koikoi's expansion across Australia and New Zealand.
-          </p>
-          <p>
-            Andrew met his wife in Australia and has been happily married ever since — a quiet reminder of why this work matters to him.
           </p>
         </div>
       </article>
