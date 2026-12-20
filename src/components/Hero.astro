@@ -1,0 +1,24 @@
+---
+import Logo from './Logo.astro';
+import { ui, type Lang } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang];
+---
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="hero-pill">Korea · Japan · 2025—</p>
+      <h1 class="hero-title"><slot name="title" /></h1>
+      <p class="hero-lede"><slot /></p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#contact">{t.ctaContact}</a>
+        <a class="button button-outline" href="#services">{t.ctaServices}</a>
+      </div>
+    </div>
+    <div class="hero-panel"><Logo class="hero-mark" /></div>
+  </div>
+</section>

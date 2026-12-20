@@ -1,48 +1,53 @@
 ---
+import { ui, type Lang } from '../data/ui';
+
 export interface PortfolioEntry {
   name: string;
   href?: string;
   domain?: string;
+  /** May contain markup, e.g. a nowrap span. */
   desc: string;
-  state?: 'live' | 'coming' | 'stealth';
+  /** Path under public/. Without one the card shows the name's first letter. */
+  logo?: string;
+  state?: string;
 }
 
 interface Props {
+  lang: Lang;
   items: PortfolioEntry[];
 }
 
-const { items } = Astro.props;
-
-const pad = (n: number) => String(n).padStart(2, '0');
+const { lang, items } = Astro.props;
+const t = ui[lang];
 ---
-<ol class="portfolio">
-  {items.map((item, i) => {
-    const num = pad(i + 1);
-    const isLink = Boolean(item.href);
-    const Tag = isLink ? 'a' : 'div';
-    const linkProps = isLink
+<ul class="cards" data-count={items.length}>
+  {items.map((item) => {
+    const coming = item.state === 'coming';
+    const Tag = item.href ? 'a' : 'div';
+    const linkProps = item.href
       ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
       : {};
     return (
-      <li class="portfolio-item">
-        <Tag class="portfolio-link" {...linkProps}>
-          <span class="portfolio-num">{num}</span>
-          <div class="portfolio-body">
-            <h3 class="portfolio-name" set:html={item.name} />
-            <p class="portfolio-desc">{item.desc}</p>
+      <li class="cards-item">
+        <Tag class:list={['card', { 'is-coming': coming }]} {...linkProps}>
+          <div class="card-top">
+            <span class="card-logo" aria-hidden="true">
+              {item.logo ? <img src={item.logo} alt="" width="64" height="64" /> : item.name.charAt(0)}
+            </span>
+            <span class="card-tag">{coming ? t.coming : t.live}</span>
           </div>
-          <div class={`portfolio-meta ${item.state === 'coming' ? 'is-coming' : ''} ${item.state === 'stealth' ? 'is-stealth' : ''}`}>
-            {item.state === 'coming' && <span>— soon</span>}
-            {item.state === 'stealth' && <span>— stealth</span>}
-            {item.state !== 'coming' && item.state !== 'stealth' && item.domain && (
-              <>
-                <span>{item.domain}</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </>
-            )}
+          <div class="card-body">
+            <h3 class="card-name">{item.name}</h3>
+            <p class="card-desc" set:html={item.desc} />
           </div>
+          {item.href && (
+            <p class="card-link">
+              <span class="card-visit">{t.visit}</span>
+              <span class="card-domain">{item.domain}</span>
+            </p>
+          )}
         </Tag>
       </li>
     );
   })}
-</ol>
+</ul>

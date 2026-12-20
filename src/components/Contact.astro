@@ -1,0 +1,19 @@
+---
+import { ui, type Lang } from '../data/ui';
+import { email } from '../data/company';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang];
+---
+<section class="contact" id="contact">
+  <div class="shell contact-grid">
+    <div>
+      <h2 class="section-title">{t.nav.contact}</h2>
+      <p class="contact-line">{t.contactLine}</p>
+    </div>
+    <a class="button button-light" href={`mailto:${email}`}>{email}</a>
+  </div>
+</section>

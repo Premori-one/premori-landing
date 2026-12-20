@@ -1,0 +1,14 @@
+---
+// The Premori mark. The two dark triangles take the text colour around them, so
+// the mark works on white and on the dark band. Gold is fixed.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+<svg class:list={['mark', className]} viewBox="0 0 205 177.53" aria-hidden="true" focusable="false">
+  <path class="mark-top" fill="currentColor" d="M102.5 0 152.5 86.6H52.5z"></path>
+  <path class="mark-left" fill="currentColor" d="M50 90.93 100 177.53H0z"></path>
+  <path class="mark-right" fill="#b0944a" d="M155 90.93 205 177.53H105z"></path>
+</svg>

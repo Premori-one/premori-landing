@@ -1,0 +1,35 @@
+---
+import { ui, type Lang } from '../data/ui';
+import { email, entities } from '../data/company';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="section section-band" id="company">
+  <div class="shell">
+    <h2 class="section-title">{t.nav.company}</h2>
+    <div class="entities">
+      {entities[lang].map((entity) => (
+        <div class="entity">
+          <h3 class="entity-name">{entity.heading}</h3>
+          <dl class="facts">
+            {entity.rows.map((row) => (
+              <div class="fact">
+                <dt>{row.label}</dt>
+                <dd lang={row.lang}>{[row.value].flat().map((part, i) => <>{i > 0 && ' '}<span>{part}</span></>)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+    <p class="company-mail">
+      <span>{t.emailLabel}</span>
+      <a href={`mailto:${email}`}>{email}</a>
+    </p>
+  </div>
+</section>

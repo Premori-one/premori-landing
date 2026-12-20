@@ -1,6 +1,7 @@
 ---
 // The bare domain forwards to the Korean page. Chat apps that don't follow the
 // forward build their link preview from this page, so it carries the same text.
+import ShareImage from '../components/ShareImage.astro';
 import { title, description } from '../data/ko-meta';
 
 const target = '/ko/';
@@ -19,6 +20,7 @@ const url = new URL(target, Astro.site).href;
     <meta property="og:url" content={url} />
     <meta property="og:site_name" content="Premori" />
     <meta property="og:locale" content="ko_KR" />
+    <ShareImage />
     <link rel="canonical" href={url} />
     <meta http-equiv="refresh" content={`0;url=${target}`} />
   </head>

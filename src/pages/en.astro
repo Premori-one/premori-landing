@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 import Portfolio from '../components/Portfolio.astro';
+import Company from '../components/Company.astro';
+import Contact from '../components/Contact.astro';
 
 const products = [
   {
     name: 'Koikoi',
+    logo: '/logos/koikoi.png',
     href: 'https://koikoi.one',
     domain: 'koikoi.one',
     desc: 'Weekend speed dating events for Korean men and Japanese women. The host city rotates among Tokyo, Osaka, Nagoya, and Fukuoka.',
@@ -12,6 +16,7 @@ const products = [
   },
   {
     name: 'Alpha Evolution',
+    logo: '/logos/alpha-evolution.png',
     href: 'https://alphaevolution.club',
     domain: 'alphaevolution.club',
     desc: 'Personal styling for men, including a style analysis, a shopping trip with a stylist, and a profile photo shoot.',
@@ -19,6 +24,7 @@ const products = [
   },
   {
     name: 'Koikoi Class',
+    logo: '/logos/koikoi-class.png',
     href: 'https://class.koikoi.one/',
     domain: 'class.koikoi.one',
     desc: 'One-to-one Japanese conversation lessons for Korean speakers.',
@@ -31,6 +37,7 @@ const products = [
   },
   {
     name: 'Sodat',
+    logo: '/logos/sodat.svg',
     desc: "A stock-market information service: each business day's 52-week highs across Japan, the US, and Korea, with market news.",
     state: 'coming',
   },
@@ -41,62 +48,61 @@ const products = [
   title="Premori — We build products that help people meet"
   description="Premori works across Korea and Japan. We build products that help people meet — events, language, and what comes next."
 >
-  <section class="hero">
-    <p class="kicker reveal reveal-1">Korea · Japan · 2025—</p>
-    <h1 class="hero-title reveal reveal-2">
+  <Hero lang="en">
+    <Fragment slot="title">
       We build products<br />
       that help people<br />
       <em>meet</em>
-    </h1>
-    <p class="hero-lede reveal reveal-3">
-      Premori works across Korea and Japan on products that help one person meet another — across rooms, across languages, across countries.
-    </p>
-  </section>
+    </Fragment>
+    Premori works across Korea and Japan on products that help one person meet another — across rooms, across languages, across countries.
+  </Hero>
 
-  <section class="section">
-    <div class="section-head">
-      <span class="section-eyebrow">/ 01 — Portfolio</span>
+  <section class="section" id="services">
+    <div class="shell">
       <h2 class="section-title">Services Premori runs</h2>
+      <Portfolio lang="en" items={products} />
     </div>
-    <Portfolio items={products} />
   </section>
 
-  <section class="section">
-    <div class="section-head">
-      <span class="section-eyebrow">/ 02 — Team</span>
+  <Company lang="en" />
+
+  <section class="section" id="team">
+    <div class="shell">
       <h2 class="section-title">The people behind Premori</h2>
-    </div>
 
-    <div class="team">
-      <article class="team-member">
-        <header>
-          <p class="team-name">Kyuha</p>
-          <span class="team-role">CEO · Founder</span>
-        </header>
-        <div class="team-bio">
-          <p>
-            From Seoul, and a graduate of Seoul National University. During and after his five years in Korea's finance industry, he built a wide network of intelligent, sincere men — thoughtful in character and stable in their lives — and turned that network into the foundation of what became Premori.
-          </p>
-          <p>
-            He believes Korea and Japan are both full of people genuinely looking for serious connections, and Premori exists to help them find each other.
-          </p>
-        </div>
-      </article>
+      <div class="team">
+        <article class="team-member">
+          <header>
+            <h3 class="team-name">Kyuha</h3>
+            <span class="team-role">CEO · Founder</span>
+          </header>
+          <div class="team-bio">
+            <p>
+              From Seoul, and a graduate of Seoul National University. During and after his five years in Korea's finance industry, he built a wide network of intelligent, sincere men — thoughtful in character and stable in their lives — and turned that network into the foundation of what became Premori.
+            </p>
+            <p>
+              He believes Korea and Japan are both full of people genuinely looking for serious connections, and Premori exists to help them find each other.
+            </p>
+          </div>
+        </article>
 
-      <article class="team-member">
-        <header>
-          <p class="team-name">Ken</p>
-          <span class="team-role">CFO &amp; CTO</span>
-        </header>
-        <div class="team-bio">
-          <p>
-            Holds an MBA from NYU Stern and spent his career at PwC in New York — advising private equity, hedge fund, and real estate clients on the finance side, and leading software and infrastructure teams on the technical side. That dual background sits underneath everything Premori builds and runs.
-          </p>
-          <p>
-            Outside of work, Ken is curious about cultures and the people who move between them — the perspective that shapes how Premori is built.
-          </p>
-        </div>
-      </article>
+        <article class="team-member">
+          <header>
+            <h3 class="team-name">Ken</h3>
+            <span class="team-role">CFO &amp; CTO</span>
+          </header>
+          <div class="team-bio">
+            <p>
+              Holds an MBA from NYU Stern and spent his career at PwC in New York — advising private equity, hedge fund, and real estate clients on the finance side, and leading software and infrastructure teams on the technical side. That dual background sits underneath everything Premori builds and runs.
+            </p>
+            <p>
+              Outside of work, Ken is curious about cultures and the people who move between them — the perspective that shapes how Premori is built.
+            </p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
+
+  <Contact lang="en" />
 </Base>

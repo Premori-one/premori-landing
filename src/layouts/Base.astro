@@ -1,21 +1,23 @@
 ---
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import ShareImage from '../components/ShareImage.astro';
+import { localeLabels, sectionIds, ui, type Lang } from '../data/ui';
 
 interface Props {
-  lang: 'ko' | 'ja' | 'en';
+  lang: Lang;
   title: string;
   description: string;
 }
 
 const { lang, title, description } = Astro.props;
+const t = ui[lang];
 const localePath = `/${lang}/`;
 const canonical = new URL(localePath, Astro.site).href;
+const locales = Object.keys(localeLabels) as Lang[];
 
-const localeLabels = {
-  ko: '한국어',
-  ja: '日本語',
-  en: 'English',
-};
+// Pretendard for Korean and English, its Japanese cut for Japanese.
+const fontFile = lang === 'ja' ? 'pretendardvariable-jp-dynamic-subset' : 'pretendardvariable-dynamic-subset';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -23,7 +25,7 @@ const localeLabels = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f3eee5" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content={description} />
 
@@ -33,6 +35,7 @@ const localeLabels = {
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Premori" />
     <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : lang === 'ja' ? 'ja_JP' : 'en_US'} />
+    <ShareImage />
 
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="ko" href="https://www.premori.net/ko/" />
@@ -40,35 +43,77 @@ const localeLabels = {
     <link rel="alternate" hreflang="en" href="https://www.premori.net/en/" />
     <link rel="alternate" hreflang="x-default" href="https://www.premori.net/ko/" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500&family=Shippori+Mincho+B1:wght@400;500&display=swap"
+      href={`https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/${fontFile}.min.css`}
     />
   </head>
   <body>
-    <div class="shell">
-      <header class="topbar">
-        <a href={localePath} class="wordmark" aria-label="Premori — home">Premori</a>
-        <nav class="locale-switch" aria-label="Language">
-          <a href="/ko/" aria-current={lang === 'ko' ? 'page' : undefined}>{localeLabels.ko}</a>
-          <span aria-hidden="true">·</span>
-          <a href="/ja/" aria-current={lang === 'ja' ? 'page' : undefined}>{localeLabels.ja}</a>
-          <span aria-hidden="true">·</span>
-          <a href="/en/" aria-current={lang === 'en' ? 'page' : undefined}>{localeLabels.en}</a>
+    <header class="site-header">
+      <div class="shell site-header-row">
+        <a href={localePath} class="wordmark" aria-label="Premori — home"><Logo />Premori</a>
+        <nav class="site-nav" id="site-nav" aria-label={t.menu}>
+          {sectionIds.map((id) => <a href={`#${id}`}>{t.nav[id]}</a>)}
         </nav>
-      </header>
+        <nav class="locale-switch" aria-label={t.language}>
+          {locales.map((code) => (
+            <a href={`/${code}/`} hreflang={code} aria-current={lang === code ? 'page' : undefined}>
+              <span class="locale-full" lang={code}>{localeLabels[code].full}</span>
+              <span class="locale-short">{localeLabels[code].short}</span>
+            </a>
+          ))}
+        </nav>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t.menu}>
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
 
+    <main>
       <slot />
+    </main>
 
-      <footer class="footer">
-        <div>© Premori, 2025 —</div>
-        <div class="footer-coords">
-          <a href="mailto:contact@premori.net">contact@premori.net</a>
-          <span>Korea · Japan</span>
+    <footer class="footer">
+      <div class="shell footer-grid">
+        <div>
+          <p class="wordmark"><Logo />Premori</p>
+          <p class="footer-note">© Premori, 2025 —</p>
+          <p class="footer-note">Korea · Japan</p>
         </div>
-      </footer>
-    </div>
+        <nav class="footer-links" aria-label={t.menu}>
+          {sectionIds.map((id) => <a href={`#${id}`}>{t.nav[id]}</a>)}
+        </nav>
+        <nav class="footer-links" aria-label={t.language}>
+          {locales.map((code) => <a href={`/${code}/`} hreflang={code} lang={code}>{localeLabels[code].full}</a>)}
+        </nav>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const header = document.querySelector('.site-header');
+        const button = header.querySelector('.menu-button');
+        const nav = header.querySelector('.site-nav');
+        const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+        const setOpen = (open) => {
+          button.setAttribute('aria-expanded', String(open));
+          nav.classList.toggle('is-open', open);
+        };
+        button.addEventListener('click', () => setOpen(!isOpen()));
+        nav.addEventListener('click', (event) => {
+          if (event.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || !isOpen()) return;
+          setOpen(false);
+          button.focus();
+        });
+      })();
+    </script>
   </body>
 </html>
